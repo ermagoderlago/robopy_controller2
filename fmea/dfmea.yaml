@@ -11131,3 +11131,650 @@
       e aggiunta guardia termica <80C (RPN 150 -> 12).
     rpn_old: 150
     rpn_new: 12
+- id: FM-MECH-001
+  subsystem: Mechanical/CAD-3D
+  component: PRT_01_Base_Telaio_244x244 / ElegooSlicer
+  function: Stampare la base strutturale del telaio su Elegoo Centauri Carbon (piatto
+    256x256 mm) senza collisioni meccaniche con la zona di esclusione Canvas
+  failure_mode: Collisione della testina o blocco dello slicing per violazione della
+    zona di esclusione [246..256]x[0..20] mm da impronta 250x250 mm o auto_brim
+  potential_cause: Ingombro iniziale 250x250 mm privo di smussi d'angolo sufficienti
+    o attivazione di auto_brim 5 mm nello slicer
+  potential_effect: Allarme rosso Elegoo Slicer 1.5.3.5, impossibilità di stampare
+    o urto testina contro la taglierina filamento Canvas
+  classification: HW_DAMAGE
+  estimation_basis: measured
+  related_ids:
+  - FM-MECH-012
+  initial_scoring:
+    severity: 6
+    occurrence: 8
+    detection: 2
+    rpn: 96
+  prevention_controls: Ridimensionamento base a 244x244 mm con smussi 45 deg da 26.0
+    mm, centraggio a (128, 128, 0) e disabilitazione brim (no_brim) con >= 6.04 mm
+    di luce minima verificata
+  detection_controls: Controllo geometrico poligono EXCLUDE_OBJECT_DEFINE e slicing
+    CLI automatico su Elegoo Slicer 1.5.3.5 (exit code 0)
+  residual_scoring:
+    severity: 6
+    occurrence: 1
+    detection: 1
+    rpn: 6
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Mantenere il vincolo 244x244 mm + smussi 26 mm su tutte le parti
+    grandi e non abilitare auto_brim nei profili Base/Corazza
+  verification_method: Test CLI elegoo-slicer.exe --slice 0 --export-3mf con controllo
+    impronta X=[6,250] Y=[6,250]
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Base portata a 244x244 mm con smussi 26 mm e verificata in Elegoo Slicer
+      1.5.3.5 CLI (distanza min 6.0415 mm, RPN 96 -> 6).
+    rpn_old: 96
+    rpn_new: 6
+- id: FM-MECH-002
+  subsystem: Mechanical/CAD-3D
+  component: COM_10_OAK_D_Lite / COM_11_SLAMTEC_RPLIDAR_C1 / Visiera Elmo
+  function: Garantire geometrie 3D B-Rep chiuse manifold per stampa/assieme e campo
+    visivo privo di geometrie spurie
+  failure_mode: Corpi CAD non solidi (open bodies) negli STEP importati e schizzi/costruzioni
+    visibili davanti alle lenti OAK-D Lite
+  potential_cause: Importazione diretta file STEP commerciali con superfici aperte
+    e mancato occultamento dei piani/schizzi di costruzione nei .sc
+  potential_effect: Errori mesh nello slicer, fallimento booleane B-Rep o occlusione
+    ottica in simulazione/render CAD
+  classification: PERFORMANCE
+  estimation_basis: measured
+  related_ids:
+  - FM-MECH-010
+  initial_scoring:
+    severity: 7
+    occurrence: 7
+    detection: 3
+    rpn: 147
+  prevention_controls: Solidificazione B-Rep di OAK-D Lite e RPLIDAR C1, occultamento
+    sistematico schizzi e costruzioni in tutti i 63 file .sc e 5 sotto-assiemi
+  detection_controls: Verifica automatica solidcraft-cli inspect.interference / eval
+    su tutte le parti (open_bodies_skipped == 0)
+  residual_scoring:
+    severity: 7
+    occurrence: 1
+    detection: 1
+    rpn: 7
+  risk_level: LOW
+  mitigation_status: CLOSED
+  recommended_action: Eseguire sempre verifica open_bodies_skipped == 0 dopo ogni
+    modifica o importazione STEP
+  verification_method: Controllo B-Rep completo su 63 parti e Assieme_Generale_Marcus.sc
+    (open_bodies_skipped = 0)
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Solidificati tutti i modelli e verificato open_bodies_skipped=0 sull'intero
+      assieme da 321 occorrenze (RPN 147 -> 7).
+    rpn_old: 147
+    rpn_new: 7
+- id: FM-MECH-003
+  subsystem: Mechanical/CAD-3D
+  component: COM_02_Ruota_Folle_AVO_EN220_D40 / PRT_05_Supporto_Ruota_Folle_AVO
+  function: Sostenere il carico posteriore del robot con rotazione piroettante silenziosa
+    e poligono d'appoggio stabile anche in retromarcia
+  failure_mode: Instabilità longitudinale, beccheggio o ribaltamento posteriore in
+    retromarcia/frenata con ruota folle troppo vicina all'assale motore
+  potential_cause: Sfera folle metallica sottodimensionata posizionata a distanza
+    ridotta dall'asse motori JGB37 (baricentro alto con torre 3x BMS e LiDAR)
+  potential_effect: Sollevamento delle ruote anteriori, perdita di trazione, deriva
+    odometria encoder/IMU o caduta posteriore
+  classification: MISSION_CRITICAL
+  estimation_basis: measured
+  related_ids:
+  - FM-MOT-009
+  - FM-VIS-003
+  initial_scoring:
+    severity: 7
+    occurrence: 6
+    detection: 4
+    rpn: 168
+  prevention_controls: Adozione ruota in gomma A.V.O. EN220 D.040 (H=54 mm, portata
+    15 daN) arretrata a CASTER_Y=+78.0 mm rispetto a MOTOR_Y=-55.0 mm (passo 133 mm)
+    con pozzetto libero Ø82 mm
+  detection_controls: Verifica ingombri rotazione 360 gradi in CAD (+5.25 mm dal driver
+    Waveshare) e collaudo dinamico su retromarcia
+  residual_scoring:
+    severity: 7
+    occurrence: 2
+    detection: 2
+    rpn: 28
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Verificare il comportamento in retromarcia brusca e arresto
+    d'emergenza a robot fisico assemblato
+  verification_method: Controllo interferenze B-Rep rotazione 360 gradi e test frenata
+    su telaio V2 assemblato
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Installata ruota A.V.O. D.040 a Y=+78.0 mm (passo 133 mm da assale motori,
+      RPN 168 -> 28).
+    rpn_old: 168
+    rpn_new: 28
+- id: FM-MECH-004
+  subsystem: Mechanical/CAD-3D
+  component: INS_Ottone_M2p5x5p7 / PRT_10 / PRT_12 / PRT_21 / PRT_22
+  function: Fissare stabilmente Hub USB3, Raspberry Pi 5 e baffle ReSpeaker mediante
+    inserti filettati M2.5 a caldo
+  failure_mode: Disallineamento diametro esterno inserti M2.5 acquistati (HAOYULUO
+    OD 3.5 mm vs Ruthex RX-M2.5x5.7 OD 4.0 mm) rispetto ai 10 fori CAD da Ø 3.5 mm
+  potential_cause: Varianza dimensionale tra fornitori Amazon di inserti M2.5 (3.5
+    mm non fa presa in foro Ø 3.5 mm progettato per Ruthex OD 4.0 mm)
+  potential_effect: Inserto che ruota a vuoto o si sfila sotto trazione meccanica
+    delle viti di RPi5, Hub USB3 o guscio ReSpeaker
+  classification: PERFORMANCE
+  estimation_basis: measured
+  related_ids:
+  - FM-MECH-014
+  initial_scoring:
+    severity: 6
+    occurrence: 6
+    detection: 5
+    rpn: 180
+  prevention_controls: Avviso esplicito documentato in MARCUS_BOM_ACQUISTI_E_SPECIFICHE_3D.md
+    e SPEC-08 Zona Gialla; 10 fori tracciati nei file PRT_10, PRT_12, PRT_21, PRT_22
+  detection_controls: Misura al calibro del lotto inserti M2.5 prima della stampa
+    dei Piani 2-3 e baffle TPU
+  residual_scoring:
+    severity: 6
+    occurrence: 5
+    detection: 3
+    rpn: 90
+  risk_level: MEDIUM
+  mitigation_status: OPEN
+  recommended_action: Verificare se si usa Ruthex RX-M2.5x5.7 (OD 4.0 mm OK su foro
+    Ø3.5) o HAOYULUO (OD 3.5 mm -> stringere i 10 fori a Ø 3.1 mm prima di stampare)
+  verification_method: Controllo calibro inserto M2.5 e prova di tenuta su provino
+    stampato (IMP-MECH-001)
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Rilevata discrepanza OD Ruthex vs HAOYULUO e aperta azione pre-stampa
+      IMP-MECH-001 (RPN 180 -> 90).
+    rpn_old: 180
+    rpn_new: 90
+- id: FM-MECH-005
+  subsystem: Mechanical/CAD-3D
+  component: COM_11_SLAMTEC_RPLIDAR_C1 / PRT_27_Piattaforma_Lidar_Aperta
+  function: Fissare rigidamente lo scanner laser RPLIDAR C1 sulla sommità dell'elmo
+    senza danneggiarne la meccanica interna
+  failure_mode: Penetrazione eccessiva delle viti M2.5 oltre il limite datasheet (4.0
+    mm) nella base dello SLAMTEC RPLIDAR C1
+  potential_cause: Impiego di viti M2.5 >= 10 mm attraverso una piastra di spessore
+    insufficiente
+  potential_effect: Cortocircuito su PCB interno, blocco del motore ottico rotante
+    o rottura irreversibile del LiDAR C1
+  classification: HW_DAMAGE
+  estimation_basis: measured
+  related_ids:
+  - FM-NAV-018
+  initial_scoring:
+    severity: 8
+    occurrence: 5
+    detection: 6
+    rpn: 240
+  prevention_controls: Spessore piastra PRT_27 tarato a 4.2 mm accoppiato a 4x VITE_ISO7380_M2p5x8
+    (presa netta 3.8 mm <= 4.0 mm) e nota vincolante in TAV_05/Libretto
+  detection_controls: Verifica geometria Vite M2.5x8 nel CAD SUB_05 (0 interferenze
+    interne) e regola Zona Rossa SPEC-08
+  residual_scoring:
+    severity: 8
+    occurrence: 1
+    detection: 2
+    rpn: 16
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Non sostituire mai le 4x M2.5x8 ISO 7380 con viti M2.5x10 o
+    più lunghe durante il montaggio
+  verification_method: Controllo spessore PRT_27 (4.2 mm) e lunghezza filettata vite
+    (<= 3.8 mm nel guscio LiDAR)
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Fissata presa M2.5x8 a 3.8 mm (< 4.0 mm max) e blindato vincolo in SPEC-08
+      Zona Rossa (RPN 240 -> 16).
+    rpn_old: 240
+    rpn_new: 16
+- id: FM-MECH-006
+  subsystem: Mechanical/CAD-3D
+  component: PRT_09_Piano_1_Potenza / PRT_12_Piano_3_Batteria_Compute / PRT_01_Base_Telaio
+  function: Sostenere meccanicamente elettronica di potenza (XL4016), motori JGB37
+    e stack RPi5+Hailo-10H nel tempo
+  failure_mode: Rammollimento termico e creep strutturale del PLA (Tg ~55-60 C) in
+    prossimità dei convertitori Step-Down, RPi5/Hailo-10H o motori sotto carico
+  potential_cause: Stampa dei piani interni portanti in PLA standard anziché PETG/ASA
+    in presenza di dissipatori fino a 65-75 C in scocca semi-chiusa
+  potential_effect: Imbarcamento dei piani, sfilamento degli inserti a caldo M3/M2.5
+    e disallineamento ottico di camera/LiDAR
+  classification: HW_DAMAGE
+  estimation_basis: inferred
+  related_ids:
+  - FM-SYS-005
+  - FM-VIS-003
+  initial_scoring:
+    severity: 8
+    occurrence: 5
+    detection: 6
+    rpn: 240
+  prevention_controls: Metadati CAD PRT_05..PRT_20 riportano opzione "PLA Nero / PETG";
+    posizionamento ventola RPi5/Hailo e dissipatori Step-Down con luce libera
+  detection_controls: Ispezione termica al burn-in e telemetria CPU/NPU (/diagnostics);
+    audit visivo creep sotto carico
+  residual_scoring:
+    severity: 8
+    occurrence: 4
+    detection: 3
+    rpn: 96
+  risk_level: MEDIUM
+  mitigation_status: OPEN
+  recommended_action: Eseguire audit termico sul prototipo in PLA; migrare PRT_09
+    (Step-Down) e PRT_12 (RPi5+Hailo) a PETG/ASA se la superficie plastica supera
+    50 C (IMP-MECH-001)
+  verification_method: Test burn-in 60 min a pieno carico computazionale/motoristico
+    con misura termica IR dei piani interni
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Classificato rischio creep termico PLA su piani potenza/compute in IMP-MECH-001
+      (RPN 240 -> 96).
+    rpn_old: 240
+    rpn_new: 96
+- id: FM-MECH-007
+  subsystem: Mechanical/CAD-3D
+  component: COM_12_Servo_SG90 / PRT_14..PRT_18 (Gimbal Tilt OAK-D)
+  function: Orientare fluidamente la camera OAK-D Lite in tilt (-25 deg .. +35 deg)
+    tramite quadrilatero 1:1
+  failure_mode: Rottura ingranaggi in plastica del micro-servo SG90 9g o blocco meccanico
+    della culla tilt durante l'escursione
+  potential_cause: Tiro eccessivo del cavo USB-C collegato alla OAK-D Lite, vite mozzo
+    troppo serrata o comando PWM oltre i finecorsa fisici della visiera
+  potential_effect: Sgranamento SG90, blocco tilt camera in posizione errata e degrado
+    mappatura/rilevamento persone o scale
+  classification: PERFORMANCE
+  estimation_basis: inferred
+  related_ids:
+  - FM-VIS-003
+  - FM-VIS-004
+  initial_scoring:
+    severity: 6
+    occurrence: 5
+    detection: 5
+    rpn: 150
+  prevention_controls: Fulcro culla posizionato sul baricentro OAK-D [0, -81.0, 197.5]
+    per coppia statica minima; passacavi aperto RPi5 (24x48 mm) e squadretta centrata
+    a 0 deg
+  detection_controls: Verifica manuale corsa libera -25/+35 deg in Fase 4 del Libretto
+    di Montaggio prima della chiusura dell'elmo
+  residual_scoring:
+    severity: 6
+    occurrence: 4
+    detection: 3
+    rpn: 72
+  risk_level: MEDIUM
+  mitigation_status: OPEN
+  recommended_action: Utilizzare cavo USB-C 3.0 flessibile con ampio anello morbido
+    e implementare limiti PWM/rampa lenta nel nodo controllo servo (IMP-MECH-001)
+  verification_method: Ciclo 200 sweep -25/+35 deg a vuoto e con cavo USB-C installato
+    senza surriscaldamento o attriti
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Documentato quadrilatero bilanciato e aperta azione cavo flessibile/finecorsa
+      PWM in IMP-MECH-001 (RPN 150 -> 72).
+    rpn_old: 150
+    rpn_new: 72
+- id: FM-MECH-008
+  subsystem: Mechanical/CAD-3D
+  component: COM_10_OAK_D_Lite / PRT_14_Culla_Tilt_OAKD_SG90
+  function: Fissare la camera OAK-D Lite alla culla basculante tramite i 2 fori posteriori
+    VESA-75 (M4)
+  failure_mode: Danneggiamento scheda elettronica o sensori della OAK-D Lite per profondità
+    vite M4 superiore a 5.5 mm
+  potential_cause: Utilizzo di viti M4 >= 12 mm su piastra culla da 4.5 mm o serraggio
+    forzato oltre battuta VESA-75
+  potential_effect: Cortocircuito o rottura fisica irrimediabile della OAK-D Lite
+  classification: HW_DAMAGE
+  estimation_basis: measured
+  related_ids:
+  - FM-VIS-004
+  initial_scoring:
+    severity: 8
+    occurrence: 4
+    detection: 6
+    rpn: 192
+  prevention_controls: Specificato 2x VITE_ISO7380_M4x10 su culla spessa 4.5 mm (presa
+    <= 5.5 mm) e avviso esplicito in TAV_04 / Libretto ("non forzare oltre battuta")
+  detection_controls: Verifica quote filetti in SUB_04 (0 interferenze B-Rep) e controllo
+    Zona Rossa SPEC-08
+  residual_scoring:
+    severity: 8
+    occurrence: 1
+    detection: 2
+    rpn: 16
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Verificare sempre la battuta con 1 rondella se una vite M4x10
+    risultasse leggermente lunga per tolleranza
+  verification_method: Controllo visivo/calibro sporgenza vite dalla faccia anteriore
+    della culla (<= 5.0 mm) prima di avvitare sulla camera
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Presa VESA-75 vincolata a M4x10 su culla 4.5 mm in SPEC-08 e TAV_04 (RPN
+      192 -> 16).
+    rpn_old: 192
+    rpn_new: 16
+- id: FM-MECH-009
+  subsystem: Mechanical/CAD-3D
+  component: COM_09_ReSpeaker_Lite_2Mic / PRT_19..PRT_22
+  function: Disaccoppiare acusticamente e meccanicamente i microfoni ReSpeaker dalle
+    vibrazioni di ventole, motori e cassa audio
+  failure_mode: Accoppiamento vibrazionale strutturale e rumore interno delle ventole
+    verso i microfoni ReSpeaker con degrado VAD/KWS
+  potential_cause: Fissaggio rigido diretto del PCB ReSpeaker sul telaio plastico
+    davanti a RPi5/Step-Down e cassa audio
+  potential_effect: Falsi trigger barge-in, mascheramento wakeword "Marcus" e clipping
+    audio durante movimento o venting
+  classification: PERFORMANCE
+  estimation_basis: empirical
+  related_ids:
+  - FM-VUI-033
+  initial_scoring:
+    severity: 5
+    occurrence: 7
+    detection: 5
+    rpn: 175
+  prevention_controls: Guscio acustico composito a 3 strati (Strato 1 rigido 2 mm
+    + Strato 2 schiuma/EVA 3 mm + Strato 3 culla e baffle in TPU 95A a tenuta sui
+    canali MIC 1/2)
+  detection_controls: Ispezione visiva montaggio senza ponti rigidi e verifica SNR/noise
+    floor VUI sul robot reale
+  residual_scoring:
+    severity: 5
+    occurrence: 2
+    detection: 3
+    rpn: 30
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Stampare PRT_21 e PRT_22 in TPU 95A verificando che le viti
+    M2.5x6 del baffle comprimano senza deformare i condotti microfonici
+  verification_method: Test SNR registrazione audio ReSpeaker con motori e ventola
+    RPi5 attivi al 100%
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Progettato e integrato in SUB_04 il guscio acustico 3 strati PETG+schiuma+TPU
+      95A (RPN 175 -> 30).
+    rpn_old: 175
+    rpn_new: 30
+- id: FM-MECH-010
+  subsystem: Mechanical/CAD-3D
+  component: PRT_25_Calotta_Elmo_Anteriore / PRT_28_Antenna / COM_10 / COM_11
+  function: Preservare l'intero angolo di scansione 360 gradi del LiDAR C1 e il cono
+    visivo della camera OAK-D Lite
+  failure_mode: Ostruzione meccanica del fascio laser RPLIDAR C1 (da antenna SX) o
+    vignettatura del campo visivo OAK-D Lite da parte della visiera
+  potential_cause: Altezza eccessiva dell'antenna espressiva SX o visiera dell'elmo
+    troppo chiusa rispetto al tilt massimo [-25, +35] deg
+  potential_effect: Settore cieco nella scansione 360 gradi Nav2 o falsi ostacoli
+    statici vicino al robot in SLAM/Costmap
+  classification: MISSION_CRITICAL
+  estimation_basis: measured
+  related_ids:
+  - FM-NAV-018
+  - FM-VIS-003
+  initial_scoring:
+    severity: 7
+    occurrence: 5
+    detection: 4
+    rpn: 140
+  prevention_controls: Quota max punta Antenna SX vincolata a Z=244 mm (>= 28.5 mm
+    sotto il piano laser RPLIDAR Z=272.5..286.0 mm); piattaforma PRT_27 aperta e visiera
+    centrata su Z=179..217 mm
+  detection_controls: Controllo quote in Assieme_Generale_Marcus.sc e regola Zona
+    Rossa SPEC-08
+  residual_scoring:
+    severity: 7
+    occurrence: 1
+    detection: 2
+    rpn: 14
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Montare l'antenna espressiva a +15 deg e verificare su /scan
+    e /camera/rgb che non compaiano occlusioni agli estremi di tilt
+  verification_method: Verifica geometrica Z in SUB_05 + ispezione live /scan e immagine
+    OAK-D a -25/+35 deg
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Verificato gap verticale >= 28.5 mm tra punta antenna e piano laser RPLIDAR
+      C1 (RPN 140 -> 14).
+    rpn_old: 140
+    rpn_new: 14
+- id: FM-MECH-011
+  subsystem: Mechanical/CAD-3D
+  component: COM_06_BMS_3S_18650 / DIST_Esagonale_M3x25_FF
+  function: Sospendere e isolare meccanicamente i 3 pacchi batteria Li-ion 3S 18650
+    in torre verticale rigida sopra Piano 1
+  failure_mode: Allentamento dei distanziali M3x25 o contatto elettrico dei pin/saldature
+    inferiori del BMS 18650 con componenti sottostanti durante urti
+  potential_cause: Vibrazioni del telaio su viti M3x6/M3x8 o schiacciamento dovuto
+    a tolleranze verticali sui PCB BMS (componenti retro fino a 4 mm)
+  potential_effect: Cortocircuito celle 18650, surriscaldamento/principio d'incendio
+    o spegnimento istantaneo robot
+  classification: SAFETY
+  estimation_basis: measured
+  related_ids:
+  - FM-SYS-003
+  - FM-PWR-005
+  initial_scoring:
+    severity: 9
+    occurrence: 4
+    detection: 5
+    rpn: 180
+  prevention_controls: Torre verticale serrata da 8x distanziali esagonali ottone
+    M3x25 F-F (luce libera inter-piano > 4 mm retro + 8 mm piedini), quote Z validate
+    (78.0 / 112.6 / 147.2 mm) in SUB_02 e TAV_02
+  detection_controls: Ispezione meccanica coppia di serraggio viti M3x6/M3x8 e controllo
+    visivo distanza saldature prima di inserire le celle 18650
+  residual_scoring:
+    severity: 9
+    occurrence: 1
+    detection: 2
+    rpn: 18
+  risk_level: REVISION_MANDATORY
+  mitigation_status: MITIGATED
+  recommended_action: Usare frenafiletti medio sulle viti dei distanziali M3x25 ed
+    eseguire controllo visivo isolamento prima di alimentare i pacchi 3S
+  verification_method: Controllo luci verticali in SUB_02 (0 interferenze) e test
+    meccanico scuotimento prima di inserire le celle Li-ion
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Torre BMS irrigidita su 8x distanziali M3x25 F-F e documentata in SUB_02/TAV_02;
+      S=9 mantiene REVISION_MANDATORY (RPN 180 -> 18).
+    rpn_old: 180
+    rpn_new: 18
+- id: FM-MECH-012
+  subsystem: Mechanical/CAD-3D
+  component: Preset_Process_Marcus_ECC_04_PLA_Gyroid25 / PRT_01_Base_Telaio_244x244
+  function: Stampare la base piana 244x244 mm senza brim con adesione uniforme e tolleranza
+    precisa su fori pilota e lamature
+  failure_mode: Distacco/warping degli spigoli ampi 244x244 con no_brim oppure confusione
+    sull'avviso Elegoo Slicer 1000C001 (bed_temperature_too_high_than_filament)
+  potential_cause: Piatto ampio in PLA senza brim per evitare zona esclusione, con
+    temperatura piatto impostata a 60 C su Textured PEI superiore al default base
+    filamento
+  potential_effect: Alzamento angoli inferiori base (planarita' compromessa) o arresto
+    ingiustificato utente davanti al warning non bloccante 1000C001
+  classification: PERFORMANCE
+  estimation_basis: measured
+  related_ids:
+  - FM-MECH-001
+  initial_scoring:
+    severity: 5
+    occurrence: 6
+    detection: 3
+    rpn: 90
+  prevention_controls: Ventola ausiliaria spenta (0%), primo strato lento 45 mm/s,
+    5 bottom layers, compensazione zampa elefante 0.15 mm, compensazione fori +0.05
+    mm e documentazione esplicita warning 1000C001 in README_Stampa_Base_ElegooSlicer_1535.md
+  detection_controls: Test slicing CLI reale con ispezione Metadata/slice_info.config
+    e verifica prima stampa fisica su Centauri Carbon
+  residual_scoring:
+    severity: 5
+    occurrence: 2
+    detection: 2
+    rpn: 20
+  risk_level: LOW
+  mitigation_status: MITIGATED
+  recommended_action: Pulire il piatto Textured PEI con IPA prima della stampa a 60
+    C (o abbassare a 55 C se si desidera azzerare il warning 1000C001 verificando
+    l'adesione)
+  verification_method: Slicing CLI verificato (192 layer, 0 errori bloccanti) e ispezione
+    planarità primo pezzo stampato
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Validato profilo PLA Nero Gyroid 25% e documentato warning 1000C001 in
+      README ver_2 (RPN 90 -> 20).
+    rpn_old: 90
+    rpn_new: 20
+- id: FM-MECH-013
+  subsystem: Mechanical/CAD-3D
+  component: COM_01_Motore_JGB37_520_Kit / waveshare_motor_driver / Nav2 Footprint
+  function: Mantenere coerenza esatta tra geometria fisica del telaio CAD V2 e parametri
+    cinematici/poligoni software in ROS 2
+  failure_mode: Incongruenza tra quote reali del CAD V2 (ruote Ø67x26 mm, centro-ruote
+    oltre W=145 mm, ingombro 244x244 mm) e costanti nominali storiche SPEC-01 / Nav2
+  potential_cause: Evoluzione meccanica dello chassis da base stretta prototipo a
+    telaio 244x244 mm con ruote JGB37-520 prima dell'allineamento codice ROS 2
+  potential_effect: Errore sistematico di scala metrica odometrica su rotazioni/traslazioni
+    o poligono collision monitor non coerente con i nuovi spigoli
+  classification: MISSION_CRITICAL
+  estimation_basis: measured
+  related_ids:
+  - FM-MOT-007
+  - FM-NAV-015
+  initial_scoring:
+    severity: 6
+    occurrence: 8
+    detection: 5
+    rpn: 240
+  prevention_controls: Tracciamento esplicito del delta geometrico in SPEC-08 (Zona
+    Gialla), MARCUS_3D_MODELS_ARCHITECTURE.md e IMP-MECH-001
+  detection_controls: Test calibrazione odometria encoder vs OAK-D/LiDAR e misura
+    fisica carreggiata su robot V2 assemblato
+  residual_scoring:
+    severity: 6
+    occurrence: 5
+    detection: 2
+    rpn: 60
+  risk_level: MEDIUM
+  mitigation_status: OPEN
+  recommended_action: A telaio V2 assemblato, misurare diametro effettivo ruote e
+    carreggiata centro-pneumatici e aggiornare (con approvazione Zona Gialla SPEC-01/08)
+    waveshare_motor_driver, URDF e nav2_collision_monitor
+  verification_method: Test rettilineo 2 m + rotazione 360 deg sul telaio V2 fisico
+    (IMP-MECH-001)
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Segnalato disallineamento quote ruote/carreggiata CAD V2 vs SPEC-01 e
+      aperto task IMP-MECH-001 (RPN 240 -> 60).
+    rpn_old: 240
+    rpn_new: 60
+- id: FM-MECH-014
+  subsystem: Mechanical/CAD-3D
+  component: Cartucce Pogo Magnetico C-C1-09 6P (Corazza Frontale / Stazione Ricarica)
+  function: Garantire l'accoppiamento elettrico sicuro dei 6 pin magnetici di ricarica
+    tra Marcus e Dock senza cortocircuiti
+  failure_mode: Tolleranza dimensionale non verificata sul componente fisico C-C1-09
+    6P (sede nominale 26.0x6.5x5.5 mm) con errato inserimento o corto pin
+  potential_cause: Modellazione basata su quote fornitore stimate prima del rilievo
+    diretto al calibro sul lotto consegnato
+  potential_effect: Mancato contatto di ricarica automatica o sforzo meccanico sulle
+    cartucce intercambiabili
+  classification: HW_DAMAGE
+  estimation_basis: inferred
+  related_ids:
+  - FM-PWR-004
+  initial_scoring:
+    severity: 8
+    occurrence: 5
+    detection: 5
+    rpn: 200
+  prevention_controls: Isolamento del componente in due micro-cartucce sostituibili
+    (Inserto_Pogo_Robot e Inserto_Pogo_Base) con asole +-1.5 mm e checklist esplicita
+    in BOM
+  detection_controls: Verifica obbligatoria con calibro prima di stampare le cartucce
+    definitive
+  residual_scoring:
+    severity: 8
+    occurrence: 4
+    detection: 3
+    rpn: 96
+  risk_level: MEDIUM
+  mitigation_status: OPEN
+  recommended_action: Misurare al calibro il connettore C-C1-09 6P e, se diverso da
+    26.0x6.5x5.5 mm, rigenerare le sole due cartucce pogo (IMP-MECH-001)
+  verification_method: Prova fisica a secco di innesto magnetico e controllo continuità/isolamento
+    al multimetro
+  eco_ref: docs/ecos/mechanical_cad_ecos.md#ECO-2026-11-28-001
+  lesson_ref: docs/lessons/mechanical_cad_3d.md
+  date_identified: '2026-11-28'
+  last_updated: '2026-11-28'
+  history:
+  - date: '2026-11-28'
+    change: Registrato rischio tolleranza C-C1-09 6P e vincolo misura al calibro in
+      IMP-MECH-001 (RPN 200 -> 96).
+    rpn_old: 200
+    rpn_new: 96

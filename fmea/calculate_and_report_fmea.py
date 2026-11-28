@@ -159,6 +159,43 @@ def generate_markdown_report(entries, stats):
         test_file = f"`{e['verification_test_file']}`" if e.get('verification_test_file') else "N/A"
         report_content += f"| **{e['id']}** | {e['subsystem']} | `{e['component']}` | {e['failure_mode']} | {e['initial_scoring']['severity']} ➔ {e['residual_scoring']['severity']} | {e['initial_scoring']['rpn']} ➔ **{e['residual_scoring']['rpn']}** | `{e['risk_level']}` | `{e['mitigation_status']}` | {test_file} | {eco} |\n"
 
+    mech_entries = [
+        e for e in sorted_entries
+        if e.get("subsystem") == "Mechanical/CAD-3D" or str(e.get("id", "")).startswith("FM-MECH-")
+    ]
+    if mech_entries:
+        mech_open = sum(1 for e in mech_entries if e.get("mitigation_status") == "OPEN")
+        mech_mit = sum(1 for e in mech_entries if e.get("mitigation_status") == "MITIGATED")
+        mech_closed = sum(1 for e in mech_entries if e.get("mitigation_status") == "CLOSED")
+        mech_rev = sum(1 for e in mech_entries if e.get("risk_level") == "REVISION_MANDATORY")
+        mech_med = sum(1 for e in mech_entries if e.get("risk_level") == "MEDIUM")
+        mech_low = sum(1 for e in mech_entries if e.get("risk_level") == "LOW")
+        report_content += f"""\n---
+
+## 🔩 Sezione Dedicata: Parti Meccaniche, Modelli Solidi 3D & Componenti Hardware (`Mechanical/CAD-3D`)
+
+Analisi DFMEA dedicata ai modelli CAD SolidCraft V2 (`63` parti `.sc`, `321` occorrenze), alla stampabilità su **Elegoo Centauri Carbon + Canvas**, alle tolleranze viteria/inserti e agli inviluppi dei componenti hardware di bordo (rif. [`docs/specs/SPEC-08_mechanical_cad_and_hardware.md`](../docs/specs/SPEC-08_mechanical_cad_and_hardware.md)).
+
+| Totale FM Meccanica | `REVISION_MANDATORY` | `MEDIUM` | `LOW` | `OPEN` | `MITIGATED` | `CLOSED` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **{len(mech_entries)}** | **{mech_rev}** | **{mech_med}** | **{mech_low}** | **{mech_open}** | **{mech_mit}** | **{mech_closed}** |
+
+| ID FM | Componente | Modo di Guasto | S_res | O_res | D_res | RPN Init ➔ Res | Livello Rischio | Stato | Azione Raccomandata | ECO / Lesson Ref |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+"""
+        for e in mech_entries:
+            eco = f"[`{e['eco_ref']}`](../{e['eco_ref']})" if e.get('eco_ref') else "N/A"
+            lesson = f"[`{e['lesson_ref']}`](../{e['lesson_ref']})" if e.get('lesson_ref') else "N/A"
+            refs = f"{eco}<br/>{lesson}"
+            rec_act = str(e.get("recommended_action", "")).replace("|", "/")
+            fm_txt = str(e.get("failure_mode", "")).replace("|", "/")
+            report_content += (
+                f"| **{e['id']}** | `{e['component']}` | {fm_txt} | "
+                f"{e['residual_scoring']['severity']} | {e['residual_scoring']['occurrence']} | {e['residual_scoring']['detection']} | "
+                f"{e['initial_scoring']['rpn']} ➔ **{e['residual_scoring']['rpn']}** | "
+                f"`{e['risk_level']}` | `{e['mitigation_status']}` | {rec_act} | {refs} |\n"
+            )
+
     report_content += """\n---
 
 ## 📋 Registro Completo Failure Modes (Ordinato per RPN Residuo Decrescente)

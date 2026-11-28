@@ -51,6 +51,7 @@ graph TD
 | **SPEC-05** | [SPEC-05_cognitive_brain_trinity.md](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-05_cognitive_brain_trinity.md) | **Cervello Cognitivo TRINITY (RAG, CAG, MAG) & Skills** | FM-TRI-001..003, FM-COG-001..003, FM-LLM-001..004 |
 | **SPEC-06** | [SPEC-06_power_bms_thermal_safety.md](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-06_power_bms_thermal_safety.md) | **Alimentazione (BMS), Hardware Safety & Termica** | FM-SYS-003..007 |
 | **SPEC-07** | [SPEC-07_system_os_build_lifecycle.md](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-07_system_os_build_lifecycle.md) | **Sistema Operativo Pi 5 (4GB RAM), Build & Lifecycle** | FM-SYS-001, FM-SYS-002, FM-SYS-008 |
+| **SPEC-08** | [SPEC-08_mechanical_cad_and_hardware.md](SPEC-08_mechanical_cad_and_hardware.md) | **Meccanica, CAD 3D Modulare (SolidCraft V2) & Stampa 3D** | FM-MECH-001..014 |
 
 ---
 
@@ -68,6 +69,7 @@ L'agente Antigravity **DEVE** consultare questa tabella per identificare quale f
 | `robopy_controller/nodes/battery_manager_node.py`<br/>`robopy_controller/nodes/robot_health_supervisor.py`<br/>`robopy_controller/nodes/vision_safety_node.py`<br/>`robopy_controller/config/battery_params.yaml` | [SPEC-06](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-06_power_bms_thermal_safety.md) | Soglia shutdown 9.00V, docking 9.90V, anti-sag 20 campioni (3s), termica |
 | `CMakeLists.txt`, `setup.py`, `package.xml`<br/>`sync_marcus.sh`, `compile_wsl.sh`, `restart.sh`<br/>`robopy_controller/nodes/system_lifecycle_coordinator_node.py`<br/>`robopy_controller/nodes/cloud_watchdog_node.py` | [SPEC-07](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-07_system_os_build_lifecycle.md) | Tetto 4GB RAM, MAKEFLAGS="-j1", stop nodi pre-build, zero BOM UTF-8 |
 | Workflow di auto-modifica, Git branch, CI, DFMEA | [SPEC-00](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-00_antigravity_governance.md) | Sandboxing branch git, non-regression test protocol, rollback policy |
+| `hardware/**`, `docs/hardware/**`<br/>`docs/lessons/mechanical_cad_3d.md`, `docs/ecos/mechanical_cad_ecos.md`<br/>File `*.sc`, `*.stl`, `*.3mf`, `*.dxf` | [SPEC-08](SPEC-08_mechanical_cad_and_hardware.md) | CAD 3D modulare V2 (63 parti), viteria/inserti, tavole 2D, Centauri Carbon `244×244` |
 
 > [!IMPORTANT]
 > È disponibile anche la versione strutturata leggibile da script e agenti in formato YAML: [`docs/specs/SPECS_ROUTING.yaml`](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPECS_ROUTING.yaml).

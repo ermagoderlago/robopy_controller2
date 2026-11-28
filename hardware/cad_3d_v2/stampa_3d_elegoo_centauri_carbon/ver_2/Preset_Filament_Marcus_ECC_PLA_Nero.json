@@ -1,0 +1,40 @@
+{
+  "type": "filament",
+  "name": "Elegoo PLA Nero @ECC (Marcus)",
+  "inherits": "Elegoo PLA @ECC",
+  "from": "User",
+  "instantiation": "true",
+  "default_filament_colour": [
+    "#161616"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "220"
+  ],
+  "nozzle_temperature": [
+    "215"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "60"
+  ],
+  "textured_plate_temp": [
+    "60"
+  ],
+  "filament_max_volumetric_speed": [
+    "18"
+  ],
+  "pressure_advance": [
+    "0.04"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "additional_cooling_fan_speed": [
+    "0"
+  ],
+  "slow_down_layer_time": [
+    "6"
+  ],
+  "compatible_printers": [
+    "Elegoo Centauri Carbon 0.4 nozzle"
+  ]
+}

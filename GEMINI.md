@@ -24,6 +24,7 @@ Consulta la tabella di instradamento in [`docs/specs/SPECS_ROUTING.yaml`](file:/
 * **Cervello TRINITY (RAG, CAG, MAG), SQLite WAL, Amigdala, Skill Registry:** Leggi [`docs/specs/SPEC-05_cognitive_brain_trinity.md`](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-05_cognitive_brain_trinity.md)
 * **Batteria LiPo 3S2P (6 celle), BMS, Anti-Sag, Shutdown 9.0V, Docking 9.9V, Termica:** Leggi [`docs/specs/SPEC-06_power_bms_thermal_safety.md`](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-06_power_bms_thermal_safety.md)
 * **Host Pi 5, Build sequenziale `-j1`, Watchdog, Lifecycle, Zero BOM UTF-8:** Leggi [`docs/specs/SPEC-07_system_os_build_lifecycle.md`](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-07_system_os_build_lifecycle.md)
+* **Meccanica, CAD 3D Modulare SolidCraft V2, Viteria, Stampa Centauri Carbon:** Leggi [`docs/specs/SPEC-08_mechanical_cad_and_hardware.md`](docs/specs/SPEC-08_mechanical_cad_and_hardware.md) e [`docs/hardware/MARCUS_3D_MODELS_ARCHITECTURE.md`](docs/hardware/MARCUS_3D_MODELS_ARCHITECTURE.md)
 * **Governance Agente, Git Branch, Pre-Commit CI, Rollback Policy:** Leggi [`docs/specs/SPEC-00_antigravity_governance.md`](file:///c:/Users/lsuffia/OneDrive%20-%20BRUGOLA%20OEB%20INDUSTRIALE%20SPA/Documents/robopy/antigravity/docs/specs/SPEC-00_antigravity_governance.md)
 
 ---

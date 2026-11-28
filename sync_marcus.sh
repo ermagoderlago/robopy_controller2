@@ -115,6 +115,7 @@ rsync -auvz --progress -e "${RSYNC_SSH}" \
     --exclude='marcus_sync*.gz' \
     --exclude='*.har' \
     --exclude='*.hef' \
+    --exclude='hardware/' \
     ./ ${TARGET_HOST}:${TARGET_DIR}/
 
 # --- STEP 3: HOT-SWAP install/ (aggiornamento Python a caldo senza ricompilare) ---

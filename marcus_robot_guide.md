@@ -375,5 +375,11 @@ Per collaudare e far evolvere Marcus su PC Windows (anche senza NPU Hailo-10H fi
 * **Memoria Condivisa & Proattività Sociale:** Gemini Live riceve al connect il digest TRINITY compatto (`<= 2500` token) e sincronizza ogni turno completato in MAG SQLite. Messaggi proattivi e alert email/enrollment passano in coda su `DialogueArbiter` e rispettano `/engagement/status`, `/marcus/social_context/tom_state` e `/identity/active_person` (attenuazione volume `0.65x` in DND).
 * **Sintesi Offline Naturale & VLM Protetta:** `PiperTTSClient` (`16kHz -> 24kHz`) funge da voce offline prioritaria prima di `gTTS`; i tool lunghi emettono backchannel `< 300ms`; `/hailo/vlm/ask_question` è protetto da guardia termica `< 80°C`.
 
+### 5. Architettura Meccanica, Modelli 3D Modulari V2 & Stampa 3D
+* **Progetto CAD Modulare V2 (`hardware/cad_3d_v2/Progetto_CAD_Modulare_V2/`):** `63` file `.sc` singoli univoci (`30` parti stampabili, `14` moduli commerciali, `19` viteria/inserti/distanziali), `5` sotto-assiemi (`SUB_01..05`) e l'assieme generale completo da **`321`** occorrenze (`244 × 244 × 295 mm`, `open_bodies_skipped=0`).
+* **Manuale & Tavole 2D Native SolidCraft:** Documentazione meccanica completa in [`docs/hardware/MARCUS_3D_MODELS_ARCHITECTURE.md`](docs/hardware/MARCUS_3D_MODELS_ARCHITECTURE.md), distinta acquisti in [`docs/hardware/MARCUS_BOM_ACQUISTI_E_SPECIFICHE_3D.md`](docs/hardware/MARCUS_BOM_ACQUISTI_E_SPECIFICHE_3D.md), libretto [`Libretto_Montaggio_Marcus_V2.pdf`](hardware/cad_3d_v2/Progetto_CAD_Modulare_V2/04_Disegni_2D_e_Manuale/Libretto_Montaggio_Marcus_V2.pdf) e tavole 2D ISO A3 con distinta base e pallinatura.
+* **Stampa 3D Elegoo Centauri Carbon + Canvas (`ver_2/`):** Profili ottimizzati per ugello `0.4 mm`, PLA Nero, riempimento Giroide `25%`, `4` pareti e posizionamento anti-esclusione (`6.04 mm` di margine), con governance vincolante in [`docs/specs/SPEC-08_mechanical_cad_and_hardware.md`](docs/specs/SPEC-08_mechanical_cad_and_hardware.md) e tracciamento DFMEA dedicato (`FM-MECH-001..014`).
+
+
 
 

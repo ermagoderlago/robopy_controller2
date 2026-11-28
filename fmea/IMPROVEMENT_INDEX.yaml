@@ -336,3 +336,33 @@ improvements:
     file: "docs/improvements/IMP-AI-002_social_gating_and_human_vui.md"
     status: "MITIGATED"
     domain: "vision_hailo"
+
+  FM-MECH-004:
+    title: "Miglioramento Meccanica: Verifica Diametro Inserti a Caldo M2.5 (Ruthex 4.0 vs HAOYULUO 3.5) (IMP-MECH-001)"
+    file: "docs/improvements/IMP-MECH-001_mechanical_cad_hardening.md"
+    status: "PLANNED"
+    domain: "mechanical_cad"
+
+  FM-MECH-006:
+    title: "Miglioramento Meccanica: Audit Termico PLA vs PETG sotto Step-Down XL4016 e RPi5/Hailo-10H (IMP-MECH-001)"
+    file: "docs/improvements/IMP-MECH-001_mechanical_cad_hardening.md"
+    status: "PLANNED"
+    domain: "mechanical_cad"
+
+  FM-MECH-007:
+    title: "Miglioramento Meccanica: Finecorsa Software SG90 e Cavo USB-C Flessibile per Gimbal OAK-D Lite (IMP-MECH-001)"
+    file: "docs/improvements/IMP-MECH-001_mechanical_cad_hardening.md"
+    status: "PLANNED"
+    domain: "mechanical_cad"
+
+  FM-MECH-013:
+    title: "Miglioramento Meccanica: Sincronizzazione Parametri Geometrici CAD V2 <-> SPEC-01/URDF/Nav2 (IMP-MECH-001)"
+    file: "docs/improvements/IMP-MECH-001_mechanical_cad_hardening.md"
+    status: "PLANNED"
+    domain: "mechanical_cad"
+
+  FM-MECH-014:
+    title: "Miglioramento Meccanica: Verifica Calibro Connettore Magnetico C-C1-09 6P per Cartucce Pogo (IMP-MECH-001)"
+    file: "docs/improvements/IMP-MECH-001_mechanical_cad_hardening.md"
+    status: "PLANNED"
+    domain: "mechanical_cad"

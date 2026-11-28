@@ -279,6 +279,30 @@ routes:
       - "Core allocation: Core 0-1 I/O, Core 2-3 C++"
 
   # ----------------------------------------------------------------------------
+  # SPEC-08: Meccanica, CAD 3D Modulare (SolidCraft V2) & Stampa 3D
+  # ----------------------------------------------------------------------------
+  - spec_id: "SPEC-08"
+    spec_file: "docs/specs/SPEC-08_mechanical_cad_and_hardware.md"
+    title: "Meccanica, CAD 3D Modulare (SolidCraft V2) & Hardware Strutturale"
+    path_patterns:
+      - "hardware/**"
+      - "docs/hardware/**"
+      - "docs/lessons/mechanical_cad_3d.md"
+      - "docs/ecos/mechanical_cad_ecos.md"
+      - "docs/improvements/IMP-MECH-*.md"
+      - "*.sc"
+      - "*.stl"
+      - "*.3mf"
+      - "*.dxf"
+    mandatory_red_zone_checks:
+      - "Impronta massima stampa 244x244 mm con smussi 26 mm (>= 6.04 mm da esclusione Centauri Carbon)"
+      - "Zero corpi aperti (open_bodies_skipped == 0) e zero schizzi davanti alle lenti"
+      - "Presa viti RPLIDAR C1 <= 4.0 mm (M2.5x8 = 3.8 mm) e OAK-D VESA-75 <= 5.5 mm (M4x10)"
+      - "Piano laser RPLIDAR C1 (Z=272.5..286.0 mm) sgombro 360 gradi (antenna Z <= 244 mm)"
+      - "Passo ruota folle A.V.O. D.040 CASTER_Y=+78 mm rispetto a MOTOR_Y=-55 mm"
+      - "Esclusione directory hardware/ da sync_marcus.sh verso SSD Pi 5"
+
+  # ----------------------------------------------------------------------------
   # SPEC-00: Meta-Regole di Auto-Evoluzione & Governance Antigravity
   # ----------------------------------------------------------------------------
   - spec_id: "SPEC-00"
